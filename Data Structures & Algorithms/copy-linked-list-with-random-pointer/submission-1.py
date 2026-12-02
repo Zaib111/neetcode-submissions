@@ -9,17 +9,21 @@ class Node:
 
 class Solution:
     def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':
-        old_to_copy = {None: None}
-        curr = head
-        while curr:
-            old_to_copy[curr] = Node(curr.val)
-            curr = curr.next
+        # create copy of list
+        old_to_new = {None: None} # mapping original nodes to their copies
+
+        # populate it once
+        cur = head
+        while cur:
+            old_to_new[cur] = Node(cur.val)
+            cur = cur.next
         
-        curr = head
-        while curr:
-            copy = old_to_copy[curr]
-            copy.next = old_to_copy[curr.next]
-            copy.random = old_to_copy[curr.random]
-            curr = curr.next
+        cur = head
+
+        while cur:
+            clone = old_to_new[cur]
+            clone.next = old_to_new[cur.next]
+            clone.random = old_to_new[cur.random]
+            cur = cur.next
         
-        return old_to_copy[head]
+        return old_to_new[head]
